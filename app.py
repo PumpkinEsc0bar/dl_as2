@@ -1,7 +1,6 @@
 import io
 import os
 
-import cv2
 import numpy as np
 import streamlit as st
 from PIL import Image
@@ -74,9 +73,8 @@ if uploaded_file is not None:
         )
         result = results[0]
 
-    annotated_bgr = result.plot()
-    annotated_rgb = cv2.cvtColor(annotated_bgr, cv2.COLOR_BGR2RGB)
-    annotated_img = Image.fromarray(annotated_rgb)
+    # result.plot() with pil=True returns a Pillow Image directly in RGB
+    annotated_img = result.plot(pil=True)
 
     col_left, col_right = st.columns(2)
     with col_left:
